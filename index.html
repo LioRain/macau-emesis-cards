@@ -3,194 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>嘔吐與動暈症止吐產品衛教知識</title>
+  <title>嘔吐與動暈症止吐產品衛教速查｜澳門社區藥房</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
     }
     html, body {
-      font-family: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: #f4fafa;
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f6f9fa;
       color: #0f172a;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .perspective {
-      perspective: 1400px;
+    /* Hide scrollbar for clean horizontal tab strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .card-inner {
-      position: relative;
-      width: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    .card-inner.is-flipped {
-      transform: rotateY(180deg);
+    /* Smooth accordion chevron rotation */
+    details summary::-webkit-details-marker {
+      display: none;
     }
-    .card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      width: 100%;
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
     }
-    .card-front {
-      position: relative;
-      z-index: 2;
-    }
-    .card-back {
-      position: absolute;
-      inset: 0;
-      transform: rotateY(180deg);
-      z-index: 1;
-      overflow-y: auto;
-    }
-    .card-inner.is-flipped .card-front {
-      pointer-events: none;
-    }
-    .card-inner:not(.is-flipped) .card-back {
-      pointer-events: none;
-    }
-    .card-back::-webkit-scrollbar {
-      width: 6px;
-    }
-    .card-back::-webkit-scrollbar-thumb {
-      background: #99d5d2;
-      border-radius: 9999px;
-    }
-    @media (orientation: landscape) and (max-height: 560px) {
-      .hero-compact {
-        padding-top: 0.6rem;
-        padding-bottom: 0.6rem;
-      }
-      .card-front-grid {
-        grid-template-columns: 220px 1fr;
-        gap: 1rem;
-      }
-      .product-img-box {
-        height: 185px;
-      }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="bg-white border-b border-teal-100 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+  <!-- Sticky Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" />
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" />
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">嘔吐與動暈症止吐產品衛教知識</h1>
-          <p class="text-xs text-teal-700 font-medium truncate">澳門社區藥房｜衛教分流・3 款動暈症產品・紅旗轉介速查</p>
+          <h1 class="text-[15px] sm:text-lg font-bold text-slate-900 truncate leading-tight">嘔吐與動暈症・衛教速查</h1>
+          <p class="text-[11px] sm:text-xs text-teal-700 font-medium truncate">澳門社區藥房｜分流指引・3 款動暈產品・紅旗轉介</p>
         </div>
       </div>
-
-      <button id="openRedFlagBtn" type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 active:scale-[0.98] transition shrink-0">
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
-        </svg>
-        <span>紅旗轉介清單</span>
-      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 sm:py-5 space-y-4">
-    <!-- Opening Education Summary -->
-    <section class="hero-compact bg-white border border-teal-200/80 border-l-4 border-l-teal-600 rounded-xl px-4 py-3 shadow-sm">
-      <div class="flex items-center gap-2 mb-1">
-        <span class="text-xs font-bold tracking-wide text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">澳門社區藥房衛教重點</span>
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-3.5 sm:py-5 space-y-3.5 sm:space-y-4">
+    <!-- Compact Collapsible Pharmacy Scope Notice (saves mobile above-the-fold space) -->
+    <details class="bg-white border border-teal-200/80 border-l-4 border-l-teal-600 rounded-xl shadow-xs group">
+      <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 cursor-pointer select-none list-none">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full shrink-0">總則</span>
+          <p class="text-xs sm:text-sm text-slate-700 truncate">
+            門市 3 款產品<strong class="text-slate-900">僅適用動暈症／暈車暈船</strong>，非腸胃炎常規止吐藥
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1 text-xs font-medium text-teal-700 shrink-0">
+          <span class="hidden sm:inline">完整說明</span>
+          <svg class="w-4 h-4 accordion-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" />
+          </svg>
+        </span>
+      </summary>
+      <div class="px-4 pb-3 pt-1 border-t border-slate-100">
+        <ul class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1 list-disc pl-4">
+          <li>門市現有 3 款止吐／暈浪產品<strong>僅適用於動暈症／暈車暈船引起的嘔吐</strong>，不作為一般腸胃炎、食物中毒、藥物副作用或孕吐的第一線常規止吐處理。</li>
+          <li>急性腸胃炎／疑似脫水優先評估<strong>補充水分／口服補液鹽（ORS）</strong>與脫水風險；若出現紅旗警訊、孕吐不確定安全性或用藥史複雜，應立即轉介醫生或駐店藥劑師。</li>
+          <li>實際售賣與劑量須依澳門現行法規、包裝仿單及駐店藥劑師／醫生評估為準。</li>
+        </ul>
       </div>
-      <ul class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-0.5 list-disc pl-4">
-        <li>門市現有 3 款止吐／暈浪產品<strong>僅適用於動暈症／暈車暈船引起的嘔吐</strong>，不作為一般腸胃炎、食物中毒、藥物副作用或孕吐的第一線常規止吐處理。</li>
-        <li>急性腸胃炎／疑似脫水優先評估補液（ORS）與風險；若出現紅旗警訊、孕吐不確定安全性或用藥史複雜，應立即轉介醫生或駐店藥劑師。</li>
-        <li>實際售賣與劑量須依澳門現行法規、包裝仿單及駐店藥劑師／醫生評估為準。</li>
-      </ul>
+    </details>
+
+    <!-- Navigation Tab Strip (Horizontal scroll on mobile, clean wrap on desktop) -->
+    <nav aria-label="內容分頁切換" class="-mx-4 px-4 sm:mx-0 sm:px-0">
+      <div id="tabStrip" class="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0" role="tablist"></div>
+    </nav>
+
+    <!-- Main Stage -->
+    <section id="mainStage" class="min-h-[420px]"></section>
+
+    <!-- Bottom Prev / Next Controls -->
+    <section class="flex items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-2xl px-3 py-2.5 shadow-xs">
+      <button id="prevBtn" type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 transition">
+        ← 上一頁
+      </button>
+
+      <div class="text-xs sm:text-sm text-slate-500 font-medium">
+        第 <span id="currentIndexLabel" class="font-bold text-teal-800">1</span> / <span id="totalCardsLabel">6</span> 頁
+      </div>
+
+      <button id="nextBtn" type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 transition">
+        下一頁 →
+      </button>
     </section>
 
-    <!-- Card Tabs & Page Counter -->
-    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div id="tabStrip" class="flex flex-wrap gap-1.5" role="tablist" aria-label="內容卡片切換"></div>
-
-      <div class="inline-flex items-center gap-2 self-start sm:self-auto shrink-0 bg-white border border-teal-100 rounded-xl px-3 py-1.5 shadow-sm text-xs text-slate-600 whitespace-nowrap">
-        <span>第 <span id="currentIndexLabel" class="font-bold text-teal-800">1</span> / <span id="totalCardsLabel">5</span> 張</span>
-      </div>
-    </section>
-
-    <!-- Card Stage -->
-    <section id="staticCardWrap" class="hidden"></section>
-
-    <section id="flipCardWrap" class="perspective hidden">
-      <div id="flashcardInner" class="card-inner min-h-[430px] sm:min-h-[460px]" tabindex="0" role="button" aria-label="點擊翻轉產品生字卡">
-        <div id="cardFront" class="card-face card-front bg-white border border-teal-200 rounded-2xl shadow-md p-4 sm:p-6 min-h-[430px] sm:min-h-[460px] flex flex-col justify-between"></div>
-        <div id="cardBack" class="card-face card-back bg-white border-2 border-teal-600 rounded-2xl shadow-md p-4 sm:p-6 min-h-[430px] sm:min-h-[460px] flex flex-col justify-between"></div>
-      </div>
-    </section>
-
-    <!-- Controls Bar -->
-    <section class="flex flex-wrap items-center justify-between gap-2.5 bg-white border border-teal-100 rounded-2xl px-3 py-2.5 shadow-sm">
-      <div class="flex items-center gap-2">
-        <button id="prevBtn" type="button"
-          class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 transition">
-          ← 上一張
-        </button>
-        <button id="nextBtn" type="button"
-          class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 disabled:opacity-40 transition">
-          下一張 →
-        </button>
-      </div>
-
-      <div id="flipControlSlot" class="flex items-center gap-2">
-        <button id="flipBtn" type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 active:scale-[0.98] transition shadow-sm">
-          ↻ 點擊翻面
-        </button>
-      </div>
-    </section>
-
-    <div class="text-[11px] text-center text-slate-500 space-y-1 pb-3">
-      <p>
-        快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px]">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px]">→</kbd> 切換卡片<span id="spaceShortcutNote">・<kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px]">Space</kbd> 翻面（僅限 3 款產品卡）</span>
-      </p>
-    </div>
+    <!-- Desktop-only keyboard hint -->
+    <p class="hidden sm:block text-[11px] text-center text-slate-400 pb-3">
+      鍵盤快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] text-slate-600">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] text-slate-600">→</kbd> 切換分頁・<kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] text-slate-600">Esc</kbd> 關閉彈窗
+    </p>
   </main>
 
-  <!-- Red Flag Modal -->
-  <div id="redFlagModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
-    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-2xl shadow-xl border border-rose-200 flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-rose-50 border-b border-rose-200">
-        <div>
-          <h2 class="text-base font-bold text-rose-800">紅旗轉介清單（立即轉介醫生／急診）</h2>
-          <p class="text-xs text-rose-700/90 mt-0.5">出現以下任一情況，切勿單獨給予暈浪丸或止吐藥掩蓋病情。</p>
-        </div>
-        <button id="closeRedFlagBtn" type="button" class="w-8 h-8 rounded-lg text-rose-700 hover:bg-rose-100 flex items-center justify-center text-lg font-bold" aria-label="關閉">×</button>
-      </div>
-      <div id="redFlagModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button id="closeRedFlagFooterBtn" type="button" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-rose-700 text-white hover:bg-rose-800 transition">我知道了</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Product Image Lightbox Modal -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl border border-teal-200 flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between gap-3 px-5 py-3 bg-teal-50 border-b border-teal-100">
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/75 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200">
         <div class="min-w-0">
           <h2 id="lightboxTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">產品圖片</h2>
           <p id="lightboxSubtitle" class="text-xs text-teal-700 font-medium truncate"></p>
         </div>
-        <button id="closeLightboxBtn" type="button" class="w-9 h-9 rounded-xl text-teal-900 hover:bg-teal-100 flex items-center justify-center text-xl font-bold shrink-0 transition" aria-label="關閉放大視窗">×</button>
+        <button id="closeLightboxBtn" type="button" class="w-9 h-9 rounded-xl text-slate-700 hover:bg-slate-200/70 flex items-center justify-center text-2xl leading-none shrink-0 transition" aria-label="關閉放大視窗">×</button>
       </div>
-      <div id="lightboxBody" class="p-4 sm:p-6 bg-slate-50 flex items-center justify-center overflow-auto min-h-[260px] max-h-[72vh]">
-        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[65vh] w-auto h-auto object-contain rounded-lg shadow-sm bg-white p-2" />
-        <div id="lightboxFallback" class="hidden flex-col items-center justify-center text-center p-8 bg-white border border-dashed border-teal-300 rounded-2xl">
-          <p class="text-sm font-bold text-teal-900 mb-1">尚未讀取到產品圖片</p>
+      <div class="p-4 sm:p-6 bg-white flex items-center justify-center overflow-auto min-h-[260px] max-h-[74vh]">
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[65vh] w-auto h-auto object-contain rounded-xl" />
+        <div id="lightboxFallback" class="hidden flex-col items-center justify-center text-center p-8 bg-slate-50 border border-dashed border-slate-300 rounded-2xl">
+          <p class="text-sm font-bold text-slate-800 mb-1">尚未讀取到產品圖片</p>
           <p id="lightboxFallbackText" class="text-xs sm:text-sm text-slate-600"></p>
         </div>
       </div>
@@ -200,99 +137,108 @@
   <script>
     const RED_FLAGS = [
       {
-        id: "rf-dehydration",
-        category: "脫水徵象",
-        severity: "高風險・優先轉介",
-        items: [
-          "嚴重口渴、口唇乾裂、哭泣無淚",
-          "少尿／無尿（尿色深黃或逾 6–8 小時未排尿）",
-          "眼窩凹陷、皮膚彈性變差、站立頭暈或精神萎靡"
-        ],
-        note: "嬰幼兒與長者脫水惡化更快，評估門檻要更低。"
-      },
-      {
         id: "rf-vomit",
         category: "嘔吐物異常",
-        severity: "急診警戒",
+        severity: "立即急診",
+        tier: "emergency",
         items: [
-          "吐鮮血或帶血絲",
-          "咖啡渣樣深褐色物（疑似上消化道出血）",
-          "黃綠色膽汁樣嘔吐或帶糞臭味（疑似腸阻塞）"
+          "吐鮮血或帶明顯血絲",
+          "吐出咖啡渣樣深褐色物（疑似上消化道出血）",
+          "吐出黃綠色膽汁樣液體，或帶糞臭味（疑似腸阻塞）"
         ],
-        note: "切勿給予止吐藥掩蓋病情，應立即就醫。"
+        note: "切勿給予任何止吐藥掩蓋病情，應立即前往急診。"
       },
       {
         id: "rf-pain-neuro",
-        category: "劇烈腹痛或神經學症狀",
-        severity: "急診警戒",
+        category: "劇痛、神經症狀或頭部外傷",
+        severity: "立即急診",
+        tier: "emergency",
         items: [
-          "右下腹劇痛、腹部僵硬或持續加劇",
-          "持續高燒、畏寒",
-          "頸部僵硬、劇烈頭痛、畏光、視力模糊或意識模糊"
+          "右下腹劇痛、腹部僵硬或疼痛持續加劇",
+          "頭部外傷／撞傷後出現嘔吐（須排除腦震盪或顱內出血）",
+          "頸部僵硬、劇烈頭痛、畏光、視力模糊或意識混亂",
+          "伴隨胸痛、胸悶或冒冷汗（須排除非典型心肌梗塞）"
         ],
-        note: "需排除闌尾炎、急腹症、腦膜炎或顱內壓升高等急症。"
+        note: "屬高風險急症警訊，需立即急診評估。"
+      },
+      {
+        id: "rf-dehydration",
+        category: "明顯脫水徵象",
+        severity: "高風險・優先轉介",
+        tier: "urgent",
+        items: [
+          "嚴重口渴、口唇乾裂、嬰幼兒哭泣無淚",
+          "少尿／無尿（成人逾 6–8 小時未排尿；嬰幼兒逾 6 小時無濕尿片）",
+          "眼窩凹陷、站起來頭暈眼前發黑、精神萎靡或呆滯"
+        ],
+        note: "嬰幼兒與長者脫水惡化極快，就醫門檻應更低。"
       },
       {
         id: "rf-duration",
-        category: "持續時間過長",
-        severity: "轉介醫生",
+        category: "持續過久或無法補水",
+        severity: "盡快就醫",
+        tier: "urgent",
         items: [
           "成人持續嘔吐逾 24–48 小時仍無法進食或補水",
-          "飲用少許口服補液鹽（ORS）仍反覆吐出",
-          "伴隨孕吐懷疑妊娠劇吐、或剛開始新藥後出現嘔吐"
+          "嬰幼兒持續嘔吐逾 6–12 小時（不可等到 24 小時）",
+          "連少量多次補充水分／口服補液鹽（ORS）都反覆吐出"
         ],
         note: "持續無法補水容易導致電解質失衡與腎功能受損。"
+      },
+      {
+        id: "rf-special",
+        category: "高風險族群或特殊情境",
+        severity: "轉介醫生／藥劑師",
+        tier: "urgent",
+        items: [
+          "孕婦嚴重孕吐（喝水都吐、尿少或體重下降，疑似妊娠劇吐）",
+          "糖尿病患者伴隨嘔吐（須排除酮酸中毒 DKA 風險）",
+          "無搭車／靜止時也出現天旋地轉（眩暈），或下車／下船逾 24 小時仍持續暈吐（非單純動暈症）",
+          "伴隨持續高燒、畏寒，或剛開始服用新處方藥後出現嚴重嘔吐"
+        ],
+        note: "此類個案切勿自行以成藥處理，應交由醫生或駐店藥劑師評估。"
       }
     ];
 
-    const CARDS = [
-      {
-        id: "vomiting-education-card",
-        type: "education",
-        tabLabel: "衛教知識卡",
-        title: "衛教知識卡",
-        subtitle: "嘔吐分流與社區藥房臨床指引"
-      },
-      {
-        id: "red-flag-quick-card",
-        type: "redflag",
-        tabLabel: "紅旗轉介速查卡",
-        title: "紅旗轉介速查卡",
-        subtitle: "停止售賣・立即轉介醫生／急診"
-      },
+    const PRODUCTS = [
       {
         id: "novomin-tablet",
-        type: "product",
-        tabLabel: "Novomin Tablet",
-        badge: "錠劑・僅適用動暈症／暈車暈船",
+        tabLabel: "Novomin 藥片",
+        shortName: "Novomin 藥片",
         productName: "Novomin Tablet",
         activeIngredient: "Dimenhydrinate 50 mg",
-        spec: "口服藥片（錠劑）｜成人口服常見規格",
-        frontNotice: "僅適用於動暈症／暈車暈船引起的嘔吐；非動暈症原因不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。",
-        imagePath: "./images/novomin-tab.webp",
-        imageDisplayPath: "images/novomin-tab.webp",
+        dosageForm: "藥片（錠劑）",
+        spec: "10 粒／盒（成人口服常見規格）",
+        timingShort: "出發前 30 分鐘",
+        ageShort: "成人及 12 歲以上",
+        intervalShort: "每 4–6 小時（需要時）",
+        drowsyShort: "明顯嗜睡・禁駕車飲酒",
+        bestFor: "成人／青少年短至長途搭車搭船，臨近出發前服用起效較快",
+        imagePath: "./images/novomin-tab.png",
+        imageDisplayPath: "images/novomin-tab.png",
         back: {
           canSell: {
             title: "1. 什麼情況可以賣",
             points: [
-              "僅適用於動暈症／暈車暈船引起的嘔吐與噁心之預防與緩解。",
-              "若顧客不是因暈車／暈船／動暈症嘔吐（如一般腸胃炎、食物中毒、藥物副作用或孕吐），不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。"
+              "<strong>僅適用於動暈症／暈車暈船</strong>引起的嘔吐與噁心之預防及緩解。",
+              "適合能正常吞服藥片的成人及 12 歲以上人士。",
+              "若不是暈車暈船（如一般腸胃炎、食物中毒、藥物副作用或孕吐），<strong>不建議直接銷售</strong>，需先評估或轉介。"
             ]
           },
           howToUse: {
             title: "2. 怎麼用（時機・劑量・警語）",
             points: [
-              "預防動暈症：建議出發前約 30 分鐘（至 1 小時）服用，效果較理想。",
-              "參考劑量（成人及 12 歲以上）：一般口服 50–100 mg（1–2 片），每 4–6 小時按需要服用；每日總量上限依仿單一般不超過 300–400 mg（實際用藥與劑量須依包裝仿單及駐店藥劑師／醫生評估為準）。",
-              "警語：可引起明顯嗜睡、反應變慢；服藥後避免駕駛或操作機械，切勿飲酒或與其他鎮靜／安眠藥併用。"
+              "<strong>服用時機</strong>：建議<strong>出發前約 30 分鐘</strong>（至 1 小時）服用，預防效果最理想。",
+              "<strong>參考劑量（成人及 12 歲以上）</strong>：一般口服 <strong>50–100 mg（1–2 片）</strong>，需要時每 <strong>4–6 小時</strong>服 1 次；每日總量上限依仿單一般不超過 300–400 mg（實際劑量依仿單及藥劑師／醫生評估為準）。",
+              "<strong>重要警語</strong>：易引起<strong>明顯嗜睡、反應變慢</strong>；服藥後避免駕駛或操作機械，切勿飲酒或與安眠藥／鎮靜藥／其他含抗組織胺感冒藥併用。"
             ]
           },
           cannotSell: {
             title: "3. 什麼情況不能賣／要轉介醫生",
             points: [
-              "非動暈症嘔吐：一般腸胃炎、食物中毒、不明原因嘔吐、孕吐不確定安全性或藥物副作用引起之嘔吐。",
-              "禁忌／高度謹慎：對 Dimenhydrinate 或相關抗組織胺過敏者禁用；青光眼、前列腺肥大／排尿困難、癲癇、肝功能不全者、65 歲以上長者、孕婦／哺乳期婦女及 2 歲以下兒童須先諮詢醫生或藥劑師。",
-              "紅旗與交互作用：吐血／膽汁、劇烈腹痛、高燒、意識模糊、明顯脫水或持續嘔吐逾 24–48 小時立即轉介；留意可能掩蓋耳毒性抗生素早期耳鳴症狀。"
+              "<strong>非動暈症原因</strong>：一般腸胃炎、食物中毒、不明原因嘔吐、孕吐不確定安全性或藥物副作用。",
+              "<strong>禁忌與謹慎族群</strong>：對 Dimenhydrinate 或相關抗組織胺過敏者禁用；青光眼、前列腺肥大／排尿困難、癲癇、肝功能不全者、<strong>65 歲以上長者</strong>、孕婦／哺乳期及 <strong>2 歲以下兒童</strong>須先諮詢醫生或藥劑師。",
+              "<strong>交互作用與紅旗</strong>：可能掩蓋耳毒性抗生素的早期耳鳴徵兆；若出現任何紅旗警訊（吐血／膽汁、劇痛、脫水、持續嘔吐等）立即轉介。"
             ]
           },
           counseling: "「呢粒只適用於預防暈車暈船，建議出發前半小時食；會比較容易眼瞓，食完唔好揸車同埋記得唔好飲酒。如果唔係暈車暈船而係腸胃炎嘔吐或有紅旗警訊，唔建議直接食呢粒，要即刻評估或睇醫生。」"
@@ -300,86 +246,103 @@
       },
       {
         id: "novomin-syrup-60ml",
-        type: "product",
-        tabLabel: "Novomin Syrup",
-        badge: "糖漿液劑・僅適用動暈症／暈車暈船",
+        tabLabel: "Novomin 糖漿",
+        shortName: "Novomin 糖漿",
         productName: "Novomin Syrup 60ml",
         activeIngredient: "Dimenhydrinate 15 mg / 5 mL",
-        spec: "60 mL／樽（橙味口服糖漿，含 Sodium Benzoate 防腐劑）",
-        frontNotice: "僅適用於動暈症／暈車暈船引起的嘔吐；非動暈症原因不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。",
+        dosageForm: "橙味口服糖漿",
+        spec: "60 mL／樽（含 Sodium Benzoate 防腐劑）",
+        timingShort: "出發前 30 分鐘",
+        ageShort: "兒童及吞嚥困難者（2歲以下先評估）",
+        intervalShort: "依年齡／體重及仿單",
+        drowsyShort: "可嗜睡或兒童反常煩躁",
+        bestFor: "較難吞服藥片的兒童或成人；務必用針筒／量杯精準量取",
         imagePath: "./images/novomin-syrup.jpg",
         imageDisplayPath: "images/novomin-syrup.jpg",
         back: {
           canSell: {
             title: "1. 什麼情況可以賣",
             points: [
-              "僅適用於動暈症／暈車暈船引起的嘔吐與噁心之預防與緩解（適合較難吞服藥片之兒童或成人）。",
-              "若顧客不是因暈車／暈船／動暈症嘔吐（如一般腸胃炎、食物中毒、藥物副作用或孕吐），不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。",
-              "兒童急性腸胃炎嘔吐／腹瀉首選口服補液鹽（ORS）少量多次補水並評估脫水。"
+              "<strong>僅適用於動暈症／暈車暈船</strong>引起的嘔吐與噁心之預防及緩解（適合較難吞服藥片之兒童或成人）。",
+              "若不是暈車暈船（如兒童急性腸胃炎、食物中毒、藥物副作用或孕吐），<strong>不建議直接銷售</strong>。",
+              "提醒家長：<strong>兒童急性腸胃炎嘔吐／腹瀉首選少量多次補充水分／口服補液鹽（ORS）</strong>防脫水，並密切留意尿量與精神。"
             ]
           },
           howToUse: {
             title: "2. 怎麼用（時機・劑量・警語）",
             points: [
-              "服用前先搖勻，務必使用隨附量杯或口服針筒精準量取，避免用家用湯匙目測。",
-              "預防動暈症：建議出發前約 30 分鐘服用；兒童須依年齡／體重與包裝仿單精準量取（實際用藥與劑量須依包裝仿單及駐店藥劑師／醫生評估為準）。",
-              "警語：可引起嗜睡與鎮靜加成（部分兒童反而可能出現煩躁／反常興奮）；避免與酒精或其他鎮靜成分（如部分傷風藥水）同時使用。室溫陰涼保存並放在兒童觸及不到處。"
+              "<strong>精準量取</strong>：服用前先<strong>搖勻</strong>，務必使用隨附量杯或口服針筒量取，<strong>切勿用家用湯匙目測</strong>。",
+              "<strong>服用時機與劑量</strong>：建議<strong>出發前約 30 分鐘</strong>服用；兒童須嚴格依年齡／體重與包裝仿單量取（實際劑量以仿單及藥劑師／醫生評估為準）。",
+              "<strong>重要警語</strong>：可引起嗜睡，<strong>部分兒童反而會出現煩躁／反常興奮</strong>；切勿與酒精或<strong>含抗組織胺的複方傷風感冒藥水</strong>併用（避免成分重疊過量）。室溫陰涼保存並放在兒童觸及不到處。"
             ]
           },
           cannotSell: {
             title: "3. 什麼情況不能賣／要轉介醫生",
             points: [
-              "非動暈症嘔吐與低齡風險：非暈車／暈船引起之嘔吐不建議直接銷售；2 歲以下嬰幼兒須先由醫生或駐店藥劑師評估。",
-              "禁忌／謹慎：已知對 Dimenhydrinate 過敏者禁用；青光眼、排尿困難、癲癇、肝病、孕婦及哺乳期須先諮詢醫生或藥劑師。",
-              "紅旗轉介：小孩出現眼窩凹陷、哭無淚、少尿／無尿、精神呆滯、持續高燒、膽汁或帶血嘔吐物、劇烈腹痛，立即轉介就醫。"
+              "<strong>非動暈症與低齡風險</strong>：非暈車暈船引起之嘔吐不建議直接銷售；<strong>2 歲以下嬰幼兒</strong>須先由醫生或駐店藥劑師評估。",
+              "<strong>禁忌與謹慎族群</strong>：對 Dimenhydrinate 過敏者禁用；青光眼、排尿困難、癲癇、肝病、孕婦及哺乳期須先諮詢醫生或藥劑師。",
+              "<strong>兒童紅旗立即轉介</strong>：眼窩凹陷、哭無淚、超過 6 小時無濕尿片、精神呆滯、持續高燒、膽汁或帶血嘔吐物、劇烈腹痛，立即就醫。"
             ]
           },
-          counseling: "「呢支藥水只適用於暈車暈船，飲之前要搖勻並用針筒或量杯準確量，出發前半小時飲；留意嗜睡或煩躁。如果唔係暈浪而係腸胃炎嘔吐，唔好直接用呢支止吐，應該先補 ORS 並留意有冇脫水。」"
+          counseling: "「呢支藥水只適用於暈車暈船，飲之前要搖勻並用針筒或量杯準確量，出發前半小時飲；留意小朋友可能會眼瞓或者反而煩躁，千祈唔好同其他傷風藥水一齊飲。如果係腸胃炎嘔吐，唔好靠呢支止吐，應該先少量多次補水或者 ORS 並留意有冇脫水。」"
         }
       },
       {
         id: "fortune-moison-8pcs",
-        type: "product",
-        tabLabel: "幸福浪途適 8粒",
-        badge: "錠劑・僅適用動暈症／暈車暈船",
+        tabLabel: "幸福浪途適",
+        shortName: "幸福浪途適 8粒",
         productName: "幸福浪途適 Fortune Moison 8粒",
         activeIngredient: "Cinnarizine 25 mg",
-        spec: "8 粒／盒（鋁箔排裝藥片）",
-        frontNotice: "僅適用於動暈症／暈車暈船引起的嘔吐；非動暈症原因不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。",
+        dosageForm: "鋁箔排裝藥片",
+        spec: "8 粒／盒（儲存於 25°C 以下乾爽處）",
+        timingShort: "出發前 1 小時",
+        ageShort: "成人及 5 歲以上（5–12歲減半）",
+        intervalShort: "每 6 小時（需要時）",
+        drowsyShort: "可嗜睡・長者留意手抖僵硬",
+        bestFor: "成人及 5 歲以上可吞藥片者；須較早於出發前 1 小時服用",
         imagePath: "./images/fortune-moison.png",
         imageDisplayPath: "images/fortune-moison.png",
         back: {
           canSell: {
             title: "1. 什麼情況可以賣",
             points: [
-              "僅適用於動暈症／暈車暈船引起的嘔吐與噁心之紓緩及預防旅行舟車暈浪。",
-              "若顧客不是因暈車／暈船／動暈症嘔吐（如一般腸胃炎、食物中毒、藥物副作用或孕吐），不建議直接以此款銷售，需先評估或轉介醫生／藥劑師。"
+              "<strong>僅適用於動暈症／暈車暈船</strong>引起的嘔吐與噁心之紓緩及預防旅行舟車暈浪。",
+              "適合能吞服藥片的成人及 5 歲以上兒童（5–12 歲劑量減半）。",
+              "若不是暈車暈船（如一般腸胃炎、食物中毒、藥物副作用或孕吐），<strong>不建議直接銷售</strong>，需先評估或轉介。"
             ]
           },
           howToUse: {
             title: "2. 怎麼用（時機・劑量・警語）",
             points: [
-              "成人及 12 歲以上：一般於出發前 1 小時服用 1 片，旅程中如有需要每 6 小時服 1 次；5 至 12 歲兒童劑量減半（實際用藥與劑量須依包裝仿單及駐店藥劑師／醫生評估為準）。",
-              "警語與儲存：此藥可使人昏昏欲睡，服後避免駕駛、操作機械或飲酒。",
-              "儲存於 25°C 以下乾爽地方，避免陽光直射；若鋁箔包裝破損請勿使用。"
+              "<strong>服用時機（較早）</strong>：成人及 12 歲以上一般於<strong>出發前 1 小時服用 1 片</strong>，旅程中如有需要每 <strong>6 小時</strong>服 1 次。",
+              "<strong>兒童參考劑量</strong>：<strong>5 至 12 歲兒童劑量減半（半片）</strong>；實際劑量須依包裝仿單及駐店藥劑師／醫生評估為準。",
+              "<strong>警語與儲存</strong>：可令人昏昏欲睡，服後避免駕駛、操作機械或飲酒；儲存於 <strong>25°C 以下</strong>乾爽處避免陽光直射，鋁箔破損請勿使用。"
             ]
           },
           cannotSell: {
             title: "3. 什麼情況不能賣／要轉介醫生",
             points: [
-              "非動暈症嘔吐：一般腸胃炎、食物中毒、不明原因嘔吐、孕吐或藥物副作用引起之嘔吐。",
-              "年齡與禁忌：5 歲以下兒童不建議自行使用；對 Cinnarizine 過敏者禁用。",
-              "特殊族群／紅旗警訊：肝腎功能不全、前列腺肥大／排尿困難、柏金遜症患者或長者長期使用須留意顫抖／僵硬；孕婦及哺乳期先諮詢醫生或藥劑師。有脫水、吐血／膽汁、劇烈腹痛、頸硬高燒、意識模糊或持續嘔吐逾 24–48 小時立即轉介。"
+              "<strong>非動暈症原因</strong>：一般腸胃炎、食物中毒、不明原因嘔吐、孕吐或藥物副作用引起之嘔吐。",
+              "<strong>年齡與過敏禁忌</strong>：<strong>5 歲以下兒童不建議自行使用</strong>；對 Cinnarizine 過敏者禁用。",
+              "<strong>特殊族群與紅旗</strong>：<strong>柏金遜症患者或長者長期使用</strong>須留意手抖／肌肉僵硬等症狀；肝腎功能不全、前列腺肥大／排尿困難、孕婦及哺乳期先諮詢醫生或藥劑師。有紅旗警訊立即轉介。"
             ]
           },
-          counseling: "「呢隻暈浪丸只適用於暈車暈船，建議出發前 1 小時食，食後容易眼瞓所以唔好揸車或飲酒；放喺 25°C 以下乾爽地方。如果唔係因暈浪嘔吐，就唔好靠呢隻藥，要先評估或睇醫生。」"
+          counseling: "「呢隻暈浪丸只適用於暈車暈船，記住要出發前 1 小時食先夠時間起效；食完容易眼瞓所以唔好揸車或飲酒，平時放喺 25°C 以下乾爽地方。如果唔係因暈浪嘔吐，就唔好靠呢隻藥，要先評估或睇醫生。」"
         }
       }
     ];
 
+    const TABS = [
+      { id: "education", type: "education", tabLabel: "衛教與分流", badge: "衛" },
+      { id: "compare", type: "compare", tabLabel: "3款產品比較", badge: "比" },
+      { id: "novomin-tablet", type: "product", tabLabel: "Novomin 藥片", badge: "1", productId: "novomin-tablet" },
+      { id: "novomin-syrup-60ml", type: "product", tabLabel: "Novomin 糖漿", badge: "2", productId: "novomin-syrup-60ml" },
+      { id: "fortune-moison-8pcs", type: "product", tabLabel: "幸福浪途適", badge: "3", productId: "fortune-moison-8pcs" },
+      { id: "redflag", type: "redflag", tabLabel: "紅旗轉介", badge: "!" }
+    ];
+
     let state = {
-      currentIndex: 0,
-      isFlipped: false
+      currentIndex: 0
     };
 
     function escapeHtml(str) {
@@ -393,359 +356,654 @@
 
     function renderTabs() {
       const strip = document.getElementById("tabStrip");
-      strip.innerHTML = CARDS.map((c, idx) => {
+      strip.innerHTML = TABS.map((t, idx) => {
         const active = idx === state.currentIndex;
-        const isRF = c.type === "redflag";
-        const isEdu = c.type === "education";
-        let baseCls;
+        const isRF = t.type === "redflag";
+        const isCompare = t.type === "compare";
+        const isEdu = t.type === "education";
+
+        let cls;
         if (active) {
-          if (isRF) baseCls = "bg-rose-700 text-white border-rose-700 shadow-sm";
-          else if (isEdu) baseCls = "bg-cyan-700 text-white border-cyan-700 shadow-sm";
-          else baseCls = "bg-teal-700 text-white border-teal-700 shadow-sm";
+          if (isRF) cls = "bg-rose-600 text-white border-rose-600 shadow-sm";
+          else if (isCompare) cls = "bg-slate-800 text-white border-slate-800 shadow-sm";
+          else cls = "bg-teal-700 text-white border-teal-700 shadow-sm";
         } else {
-          if (isRF) baseCls = "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100";
-          else if (isEdu) baseCls = "bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100";
-          else baseCls = "bg-white text-slate-700 border-slate-200 hover:bg-teal-50 hover:border-teal-200";
+          if (isRF) cls = "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100";
+          else if (isEdu || isCompare) cls = "bg-white text-slate-700 border-slate-200 hover:bg-teal-50 hover:border-teal-200";
+          else cls = "bg-white text-slate-700 border-slate-200 hover:bg-teal-50 hover:border-teal-200";
         }
-        const badgeText = isRF ? "!" : (isEdu ? "衛" : (idx - 1));
+
+        const badgeCls = active
+          ? "bg-white/20 text-white"
+          : (isRF ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600");
+
         return `
           <button type="button" data-tab-index="${idx}" role="tab" aria-selected="${active}"
-            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition inline-flex items-center gap-1.5 ${baseCls}">
-            <span class="font-bold">${badgeText}</span>
-            <span>${escapeHtml(c.tabLabel)}</span>
+            class="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition inline-flex items-center gap-1.5 ${cls}">
+            <span class="w-5 h-5 rounded-md text-[11px] font-bold inline-flex items-center justify-center ${badgeCls}">${escapeHtml(t.badge)}</span>
+            <span>${escapeHtml(t.tabLabel)}</span>
           </button>
         `;
       }).join("");
+
       strip.querySelectorAll("button[data-tab-index]").forEach(btn => {
-        btn.addEventListener("click", () => goToCard(Number(btn.getAttribute("data-tab-index"))));
+        btn.addEventListener("click", () => goToTab(Number(btn.getAttribute("data-tab-index"))));
       });
+
+      // Keep active tab scrolled into view on mobile
+      const activeBtn = strip.querySelector(`button[data-tab-index="${state.currentIndex}"]`);
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     }
 
     function renderCounterAndControls() {
-      const total = CARDS.length;
-      const cur = CARDS[state.currentIndex];
-      const isProduct = cur.type === "product";
-
+      const total = TABS.length;
       document.getElementById("currentIndexLabel").textContent = state.currentIndex + 1;
       document.getElementById("totalCardsLabel").textContent = total;
       document.getElementById("prevBtn").disabled = state.currentIndex === 0;
       document.getElementById("nextBtn").disabled = state.currentIndex === total - 1;
-
-      const flipSlot = document.getElementById("flipControlSlot");
-      flipSlot.classList.toggle("hidden", !isProduct);
-      const flipBtn = document.getElementById("flipBtn");
-      flipBtn.textContent = state.isFlipped ? "↻ 翻回正面" : "↻ 點擊翻面";
-
-      const spaceNote = document.getElementById("spaceShortcutNote");
-      spaceNote.classList.toggle("hidden", !isProduct);
     }
 
-    function renderEducationStatic() {
+    function renderEducationPage() {
       return `
-        <article class="bg-white border border-cyan-200 rounded-2xl shadow-md p-5 sm:p-7 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-cyan-100">
-            <div>
-              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 mb-1.5">衛教知識卡・單頁速讀</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">嘔吐衛教與櫃檯分流原則</h2>
+        <article class="space-y-4">
+          <!-- Step-by-step Triage Card -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-1.5">櫃檯與民眾通用・白話指引</span>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-900">嘔吐時先別急著買藥：3 步快速分流</h2>
+              </div>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">依據：CDC Yellow Book・NHS・Australian Prescriber</span>
             </div>
-            <span class="text-xs font-medium text-cyan-800 bg-cyan-50/70 px-3 py-1 rounded-xl border border-cyan-100">依據：Australian Prescriber, 2020</span>
-          </div>
 
-          <div class="bg-cyan-50/70 border border-cyan-200 rounded-xl p-4 space-y-2">
-            <h3 class="text-sm sm:text-base font-bold text-cyan-900">核心分流原則（Australian Prescriber, 2020）</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              止吐藥選擇須依致病機轉導向，並無「萬用止吐藥」。面對急性嘔吐顧客，第一步先問：
-              <strong class="text-cyan-900">「是否伴隨頭暈／天旋地轉／搭車？」</strong>
-              還是
-              <strong class="text-cyan-900">「伴隨腹瀉／發燒／不潔飲食？」</strong>
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+              止吐藥必須「對症下藥」，並沒有「萬用止吐藥」。面對嘔吐不適，先用以下 3 步驟判斷原因，再決定處理方式：
             </p>
-          </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <div class="rounded-xl p-4 border border-emerald-200 bg-emerald-50/60 space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
-                <h3 class="text-sm font-bold text-emerald-900">非前庭性急性嘔吐（如急性腸胃炎）</h3>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                核心治療是<strong>口服補液療法（ORS）</strong>，而非止吐藥。大多數病毒性腸胃炎具自限性，第一代抗組織胺對此類嘔吐效果有限。
-              </p>
-            </div>
-
-            <div class="rounded-xl p-4 border border-teal-200 bg-teal-50/60 space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-teal-600 shrink-0"></span>
-                <h3 class="text-sm font-bold text-teal-900">前庭性嘔吐（動暈症、內耳眩暈）</h3>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                才適合優先考慮<strong>抗組織胺（H1 受體拮抗劑）</strong>或<strong>抗膽鹼藥物</strong>。
-              </p>
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">急性嘔吐時，最該做的 3 件事</h3>
+            <!-- 3-Step Visual Triage -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/70 space-y-1.5">
-                <div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold">1</div>
-                <h4 class="text-sm font-bold text-slate-900">補水比吃止吐藥更重要</h4>
-                <p class="text-xs text-slate-700 leading-relaxed">剛吐完先讓腸胃休息一下，不要一次猛灌大杯水，改用「一口一口、少量多次」喝口服電解質液（ORS）或淡電解質水。</p>
-              </div>
-              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/70 space-y-1.5">
-                <div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold">2</div>
-                <h4 class="text-sm font-bold text-slate-900">暫時清淡飲食</h4>
-                <p class="text-xs text-slate-700 leading-relaxed">等不再嘔吐後，再慢慢吃白粥、白吐司等清淡好消化的食物。</p>
-              </div>
-              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/70 space-y-1.5">
-                <div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold">3</div>
-                <h4 class="text-sm font-bold text-slate-900">不要自己亂買成藥硬撐</h4>
-                <p class="text-xs text-slate-700 leading-relaxed">如果是腸胃炎嚴重嘔吐，需要醫生評估後開立專門針對腸胃的止吐處方藥（例如 Ondansetron），而不是拿暈車藥擋著。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl px-4 py-3 bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
-            <strong>提醒：</strong>門市現有 3 款產品<strong>僅適用於動暈症／暈車暈船引起的嘔吐</strong>；所有用藥仍須依包裝仿單及駐店藥劑師／醫生評估為準。
-          </div>
-        </article>
-      `;
-    }
-
-    function renderRedFlagStatic() {
-      return `
-        <article class="bg-white border border-rose-300 rounded-2xl shadow-md p-5 sm:p-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rose-100">
-            <div>
-              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 mb-1.5">速查卡・單頁靜態</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-rose-800">紅旗轉介速查卡</h2>
-            </div>
-            <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-3 py-1 rounded-xl border border-rose-200">停止售賣・立即轉介醫生／急診</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            ${RED_FLAGS.map(rf => `
-              <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-4 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-sm sm:text-base font-bold text-rose-900">${escapeHtml(rf.category)}</h3>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-200/70 text-rose-900 shrink-0">${escapeHtml(rf.severity)}</span>
+              <!-- Step 1 -->
+              <div class="rounded-xl p-4 border border-rose-200 bg-rose-50/60 flex flex-col justify-between space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">1</span>
+                    <h3 class="text-sm sm:text-[15px] font-bold text-rose-900">先排除「危險紅旗」</h3>
+                  </div>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    有沒有吐血／膽汁、劇烈腹痛、高燒頸硬、頭部撞傷後嘔吐、嚴重脫水（很久沒小便）？
+                  </p>
                 </div>
-                <ul class="text-xs sm:text-sm text-slate-800 list-disc pl-4 space-y-1 leading-relaxed">
-                  ${rf.items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+                <button type="button" data-go-tab="5"
+                  class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-100 transition text-center">
+                  有以上情況 → 立即看紅旗清單
+                </button>
+              </div>
+
+              <!-- Step 2A -->
+              <div class="rounded-xl p-4 border border-teal-200 bg-teal-50/50 flex flex-col justify-between space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">2</span>
+                    <h3 class="text-sm sm:text-[15px] font-bold text-teal-900">搭車／坐船／天旋地轉</h3>
+                  </div>
+                  <p class="text-xs font-medium text-teal-700">（專業分類：前庭性嘔吐・動暈症）</p>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    由內耳平衡受刺激引起，適合考慮<strong>抗組織胺（暈浪丸／藥水）</strong>預防或緩解。
+                  </p>
+                </div>
+                <button type="button" data-go-tab="1"
+                  class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition text-center">
+                  比較門市 3 款動暈產品 →
+                </button>
+              </div>
+
+              <!-- Step 2B -->
+              <div class="rounded-xl p-4 border border-emerald-200 bg-emerald-50/60 flex flex-col justify-between space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center shrink-0">3</span>
+                    <h3 class="text-sm sm:text-[15px] font-bold text-emerald-900">吃壞肚子／腹瀉／發燒</h3>
+                  </div>
+                  <p class="text-xs font-medium text-emerald-700">（專業分類：非前庭性・急性腸胃炎）</p>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    重點是<strong>補充水分／口服補液鹽（ORS）防脫水</strong>。多數病毒性腸胃炎會自行好轉，暈車藥對此類嘔吐效果有限。
+                  </p>
+                </div>
+                <span class="inline-block w-full py-2 px-3 rounded-lg text-xs font-semibold bg-white text-emerald-800 border border-emerald-200 text-center">
+                  孕吐／新藥副作用亦須先問醫生藥劑師
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Things To Do -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-3.5">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">急性嘔吐時，最該做的 3 件事</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/80 space-y-1.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-700 text-white text-xs font-bold">1</span>
+                <h4 class="text-sm sm:text-[15px] font-bold text-slate-900">補水比吃止吐藥更重要</h4>
+                <p class="text-sm text-slate-700 leading-relaxed">剛吐完先讓胃休息 15–30 分鐘，不要一次猛灌大杯水，改用「一口一口、少量多次」補充水分／口服補液鹽（ORS）。</p>
+              </div>
+              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/80 space-y-1.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-700 text-white text-xs font-bold">2</span>
+                <h4 class="text-sm sm:text-[15px] font-bold text-slate-900">吐停後再清淡飲食</h4>
+                <p class="text-sm text-slate-700 leading-relaxed">等不再嘔吐後，再慢慢恢復白粥、白吐司、蘇打餅等好消化食物，暫時避開奶製品、油膩及高糖飲品。</p>
+              </div>
+              <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/80 space-y-1.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-700 text-white text-xs font-bold">3</span>
+                <h4 class="text-sm sm:text-[15px] font-bold text-slate-900">別拿暈車藥當萬用止吐藥</h4>
+                <p class="text-sm text-slate-700 leading-relaxed">腸胃炎嚴重嘔吐需醫生評估後開立專門止吐處方藥（如 Ondansetron），而不是買暈車藥硬撐或掩蓋病情。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Practical Guides (Progressive Disclosure) -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">實用衛教小教室（點擊展開）</h3>
+                <p class="text-xs sm:text-sm text-slate-500">想進一步向顧客解釋時，點開即可清楚對照說明</p>
+              </div>
+            </div>
+
+            <!-- Accordion 1: Hydration / ORS -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/50 overflow-hidden">
+              <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-slate-100/70 transition list-none">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-sm inline-flex items-center justify-center shrink-0">水</span>
+                  <div>
+                    <p class="text-sm sm:text-[15px] font-bold text-slate-900">嘔吐後怎麼正確補充水分／ORS？（常見 3 大誤區）</p>
+                    <p class="text-xs text-slate-500">少量多次喝法、為何避免果汁汽水、如備有 ORS 的調配重點</p>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-slate-500 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" /></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 bg-white space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>喝法口訣「歇一歇、啜一小口」</strong>：吐完先停 15–30 分鐘，之後每 <strong>5–10 分鐘喝 1 小口（約 5–15 mL）</strong>清水、稀釋飲品或口服補液鹽（ORS）；一次喝太猛反而會刺激胃部再吐出來（NHS 指引）。</li>
+                  <li><strong>常見誤區（避免高糖飲品）</strong>：<strong>避免果汁與汽水</strong>，因其高糖與高滲透壓容易加重腹瀉與反胃；嬰兒則應繼續原本的母乳或配方奶，改採少量多餐餵哺（NHS 指引）。</li>
+                  <li><strong>如家中或診所備有口服補液鹽（ORS）</strong>：務必以室溫冷開水或微溫開水依包裝標示水量沖泡（勿用滾水），<strong>不可自己沖太濃或太淡</strong>，以確保最佳水分與電解質吸收。</li>
                 </ul>
-                <p class="text-xs text-rose-800 font-medium pt-1 border-t border-rose-200/70">提醒：${escapeHtml(rf.note)}</p>
               </div>
-            `).join("")}
+            </details>
+
+            <!-- Accordion 2: Clinical Pharmacology Pearls (CDC & StatPearls) -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/50 overflow-hidden">
+              <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-slate-100/70 transition list-none">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-800 font-bold text-sm inline-flex items-center justify-center shrink-0">藥</span>
+                  <div>
+                    <p class="text-sm sm:text-[15px] font-bold text-slate-900">藥師專業補充：為何「無睡意抗敏藥」對暈浪無效？為何要出發前吃？</p>
+                    <p class="text-xs text-slate-500">依據 CDC Yellow Book、NCBI StatPearls 與 Australian Prescriber 藥理機轉</p>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-slate-500 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" /></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 bg-white space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>為何二代「無睡意」抗敏感藥無效？</strong>：CDC Yellow Book 明確指出，抗動暈藥必須穿透<strong>血腦屏障（Blood-Brain Barrier）</strong>作用於大腦前庭中樞。二代無睡意抗組織胺（如 Cetirizine、Loratadine、Fexofenadine）刻意設計為不進入中樞，因此<strong>對暈車暈船完全無效</strong>；也正因有效成分會進入中樞，嗜睡是最常見的藥理副作用。</li>
+                  <li><strong>為何務必「出發前預防性服用」？</strong>：動暈症一旦發作噁心嘔吐，會引發<strong>胃排空變慢（胃停滯 / Gastric Stasis）</strong>，此時才吃口服藥不但容易吐出，吸收也會大幅下降；因此出發前 30–60 分鐘服用效果遠優於發作後補吃。</li>
+                  <li><strong>高發年齡與非典型警訊</strong>：<strong>2–12 歲兒童</strong>對動暈症最敏感（2 歲以下嬰幼兒極少見）；睡眠不足、飲酒與吸菸會顯著加重暈浪。若<strong>靜止不動時也頭暈（眩暈）</strong>或<strong>結束行程逾 24 小時仍持續不適</strong>，須就醫排除內耳或神經疾病。</li>
+                  <li><strong>兒童腸胃炎止吐藥安全觀念</strong>：Australian Prescriber 指出，現代兒科指引避免對幼童使用老式鎮靜或易致錐體外系反應的止吐藥；若因嚴重嘔吐無法補水，須由醫生評估處方 <strong>Ondansetron</strong>（5-HT3 受體拮抗劑）輔助口服補水。</li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- Accordion 2: Non-drug Motion Sickness Tips -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/50 overflow-hidden">
+              <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-slate-100/70 transition list-none">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm inline-flex items-center justify-center shrink-0">行</span>
+                  <div>
+                    <p class="text-sm sm:text-[15px] font-bold text-slate-900">暈車暈船「不吃藥也能減輕」的生活小貼士</p>
+                    <p class="text-xs text-slate-500">選座位、看遠方、飲食與通風技巧，搭配藥物效果更好</p>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-slate-500 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" /></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 bg-white space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>選晃動最小的位置</strong>：坐汽車選前排（看向前方路況）、坐船選中段近水線處、搭飛機選機翼附近。</li>
+                  <li><strong>眼睛看遠方，別低頭滑手機</strong>：凝視窗外遠處地平線，避免看手機、看書或盯著近處物體，減少視覺與內耳平衡衝突。</li>
+                  <li><strong>飲食與通風</strong>：出發前 1–2 小時吃少量清淡食物，<strong>不要空腹、也不要吃太飽或太油膩</strong>；保持空氣流通，避開悶熱或濃烈氣味。</li>
+                  <li><strong>輔助方式</strong>：容易暈浪人士亦可搭配生薑製品或按壓手腕內側「內關穴」腕帶輔助。</li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- Accordion 3: Special Populations -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/50 overflow-hidden">
+              <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-slate-100/70 transition list-none">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold text-sm inline-flex items-center justify-center shrink-0">護</span>
+                  <div>
+                    <p class="text-sm sm:text-[15px] font-bold text-slate-900">孕婦、嬰幼兒、長者特別提醒</p>
+                    <p class="text-xs text-slate-500">孕吐日常緩解、兒童傷風藥水重疊風險、長者跌倒與嗜睡警訊</p>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-slate-500 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" /></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-200/80 bg-white space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>孕婦（孕吐／害喜）</strong>：可先嘗試少量多餐、起床前吃幾片乾蘇打餅、避開油煙氣味；維他命 B6 或止吐藥須諮詢醫生／藥劑師。若<strong>連喝水都吐、尿量明顯減少或體重下降</strong>，屬妊娠劇吐紅旗須盡快就醫。</li>
+                  <li><strong>嬰幼兒與兒童</strong>：脫水速度遠比成人快！切勿自行把成人暈浪丸切半給幼兒；使用兒童暈浪糖漿時，務必確認<strong>沒有同時服用含抗組織胺的複方傷風藥水</strong>，以免成分重疊造成過度嗜睡或反常躁動。</li>
+                  <li><strong>65 歲以上長者</strong>：對第一代抗組織胺更敏感，易發生頭暈跌倒、嗜睡、口乾、排尿困難或意識混亂；服用含 Cinnarizine 產品亦須留意手抖、動作僵硬（柏金遜症患者尤須謹慎）。</li>
+                </ul>
+              </div>
+            </details>
           </div>
 
-          <div class="rounded-xl px-4 py-3 bg-rose-700 text-white text-xs sm:text-sm leading-relaxed">
-            <strong>櫃檯處置提醒：</strong>出現以上任何一項紅旗警訊，切勿單靠暈浪丸或成藥硬撐，請立即轉介診所或急診檢查；等候就醫期間可記低嘔吐時間、顏色與最後一次排尿時間方便醫生評估。
+          <!-- Authoritative Verifiable English References -->
+          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">權威英文臨床資料來源（可點擊開啟原文驗證）</h3>
+              <p class="text-xs sm:text-sm text-slate-500">本頁衛教內容皆對照以下國際公開醫療指引與藥典整理</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7186277/" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">Australian Prescriber (2020) — PubMed Central ↗</p>
+                <p class="text-slate-600 mt-0.5">Antiemetic drugs: what to prescribe and when（嘔吐機轉導向選藥與兒科止吐原則）</p>
+              </a>
+              <a href="https://wwwnc.cdc.gov/travel/yellowbook/2026/air-and-sea-travel/motion-sickness" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">U.S. CDC Yellow Book — Motion Sickness ↗</p>
+                <p class="text-slate-600 mt-0.5">動暈症機轉、非藥物座位策略、血腦屏障與二代抗敏藥無效之依據</p>
+              </a>
+              <a href="https://www.ncbi.nlm.nih.gov/books/NBK539706/" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">NCBI StatPearls (NIH) — Motion Sickness ↗</p>
+                <p class="text-slate-600 mt-0.5">臨床綜述：胃排空延遲與預防性給藥時機、用藥副作用與鑑別診斷</p>
+              </a>
+              <a href="https://www.nhs.uk/conditions/diarrhoea-and-vomiting/" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">UK NHS — Diarrhoea and Vomiting ↗</p>
+                <p class="text-slate-600 mt-0.5">急性嘔吐居家少量多次補水、避免果汁汽水、脫水徵象與急診紅旗指引</p>
+              </a>
+              <a href="https://medlineplus.gov/druginfo/meds/a607046.html" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">MedlinePlus (U.S. NIH) — Dimenhydrinate ↗</p>
+                <p class="text-slate-600 mt-0.5">Novomin 主成分用藥安全、給藥時機、嗜睡與交互作用官方說明</p>
+              </a>
+              <a href="https://www.nhs.uk/medicines/cinnarizine/" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50/70 hover:border-teal-300 p-3 transition">
+                <p class="font-bold text-teal-800">UK NHS — Cinnarizine ↗</p>
+                <p class="text-slate-600 mt-0.5">幸福浪途適主成分適用年齡（5 歲以上）、禁忌與柏金遜症警語</p>
+              </a>
+            </div>
           </div>
         </article>
       `;
     }
 
-    function renderProductCard(card) {
-      const inner = document.getElementById("flashcardInner");
-      const front = document.getElementById("cardFront");
-      const back = document.getElementById("cardBack");
-      inner.classList.toggle("is-flipped", state.isFlipped);
-
-      front.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${escapeHtml(card.badge)}</span>
-          <span class="text-xs text-slate-500 font-medium">正面・點擊卡片空白處翻面</span>
-        </div>
-
-        <div class="card-front-grid grid grid-cols-1 sm:grid-cols-[260px_1fr] gap-5 items-center my-4">
-          <div class="space-y-2">
-            <div data-zoom-card="${escapeHtml(card.id)}" data-stop-flip="true" role="button" tabindex="0" aria-label="放大檢視 ${escapeHtml(card.productName)} 圖片"
-              class="product-img-box relative h-52 sm:h-60 rounded-2xl border border-teal-200 bg-white overflow-hidden flex items-center justify-center cursor-zoom-in group shadow-sm hover:border-teal-400 transition">
-              <img src="${escapeHtml(card.imagePath)}" alt="${escapeHtml(card.productName)}"
-                class="w-full h-full object-contain p-2 transition-transform duration-200 group-hover:scale-[1.03]" />
-              <div class="img-fallback hidden w-full h-full flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-teal-50 to-cyan-50">
-                <div class="w-11 h-11 rounded-2xl bg-white border border-teal-200 flex items-center justify-center text-teal-600 mb-2 shadow-sm">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                  </svg>
-                </div>
-                <p class="text-xs font-bold text-teal-900">圖片尚未載入</p>
-                <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">請確認 <code class="px-1.5 py-0.5 bg-white border border-teal-200 rounded text-teal-800">${escapeHtml(card.imageDisplayPath)}</code> 已上傳</p>
+    function renderComparePage() {
+      return `
+        <article class="space-y-4">
+          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 mb-1.5">櫃檯 3 秒選品</span>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-900">3 款動暈症產品快速比較</h2>
               </div>
-              <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-900/70 text-white shadow-sm pointer-events-none">
+              <span class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-xl">3 款皆僅適用暈車／暈船／動暈症</span>
+            </div>
+
+            <!-- Quick Pick Helper -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+              <div class="rounded-xl bg-teal-50/70 border border-teal-200 px-3.5 py-2.5">
+                <p class="font-bold text-teal-900">快出發了（半小時前）</p>
+                <p class="text-slate-700 mt-0.5">成人選 <strong>Novomin 藥片</strong>；兒童或吞藥困難選 <strong>Novomin 糖漿</strong></p>
+              </div>
+              <div class="rounded-xl bg-teal-50/70 border border-teal-200 px-3.5 py-2.5">
+                <p class="font-bold text-teal-900">尚有 1 小時才出發</p>
+                <p class="text-slate-700 mt-0.5">成人及 5 歲以上可吞藥片者可選 <strong>幸福浪途適</strong>（5–12 歲減半）</p>
+              </div>
+              <div class="rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5">
+                <p class="font-bold text-amber-900">共通提醒</p>
+                <p class="text-slate-700 mt-0.5">3 款皆會引起<strong>嗜睡</strong>，服後勿駕車、勿飲酒、勿與鎮靜藥併用</p>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+                    <th class="py-3 px-4 font-bold">產品與外觀</th>
+                    <th class="py-3 px-3 font-bold">主成分／劑型</th>
+                    <th class="py-3 px-3 font-bold">出發前多久吃</th>
+                    <th class="py-3 px-3 font-bold">適用對象</th>
+                    <th class="py-3 px-3 font-bold">關鍵提醒</th>
+                    <th class="py-3 px-3 font-bold text-right">詳情</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${PRODUCTS.map((p, idx) => `
+                    <tr class="hover:bg-slate-50/70 transition">
+                      <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                          <button type="button" data-zoom-card="${escapeHtml(p.id)}"
+                            class="w-16 h-14 rounded-lg border border-slate-200 bg-white p-1 flex items-center justify-center shrink-0 hover:border-teal-400 transition cursor-zoom-in"
+                            aria-label="放大檢視 ${escapeHtml(p.productName)}">
+                            <img src="${escapeHtml(p.imagePath)}" alt="${escapeHtml(p.productName)}" class="max-w-full max-h-full object-contain" />
+                          </button>
+                          <div>
+                            <p class="font-bold text-slate-900">${escapeHtml(p.shortName)}</p>
+                            <p class="text-xs text-slate-500">${escapeHtml(p.productName)}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <p class="font-semibold text-teal-800">${escapeHtml(p.activeIngredient)}</p>
+                        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(p.dosageForm)}</p>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-900 font-bold text-xs border border-teal-200">${escapeHtml(p.timingShort)}</span>
+                        <p class="text-xs text-slate-500 mt-1">${escapeHtml(p.intervalShort)}</p>
+                      </td>
+                      <td class="py-3 px-3 text-slate-700 font-medium">${escapeHtml(p.ageShort)}</td>
+                      <td class="py-3 px-3 text-xs text-slate-700 leading-relaxed max-w-[210px]">
+                        <span class="inline-block font-semibold text-amber-800 mb-0.5">${escapeHtml(p.drowsyShort)}</span>
+                        <p>${escapeHtml(p.bestFor)}</p>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <button type="button" data-go-tab="${idx + 2}"
+                          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap">
+                          看完整指引 →
+                        </button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Comparison Cards -->
+            <div class="md:hidden space-y-3">
+              ${PRODUCTS.map((p, idx) => `
+                <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
+                  <div class="flex items-center gap-3">
+                    <button type="button" data-zoom-card="${escapeHtml(p.id)}"
+                      class="w-20 h-16 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center shrink-0 cursor-zoom-in"
+                      aria-label="放大檢視 ${escapeHtml(p.productName)}">
+                      <img src="${escapeHtml(p.imagePath)}" alt="${escapeHtml(p.productName)}" class="max-w-full max-h-full object-contain" />
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="text-base font-bold text-slate-900 truncate">${escapeHtml(p.shortName)}</h3>
+                      <p class="text-xs font-semibold text-teal-700">${escapeHtml(p.activeIngredient)}</p>
+                      <p class="text-xs text-slate-500">${escapeHtml(p.dosageForm)}</p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="rounded-lg bg-teal-50/70 border border-teal-100 p-2">
+                      <p class="text-slate-500">出發前多久吃</p>
+                      <p class="font-bold text-teal-900 mt-0.5">${escapeHtml(p.timingShort)}</p>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-2">
+                      <p class="text-slate-500">適用對象</p>
+                      <p class="font-bold text-slate-800 mt-0.5">${escapeHtml(p.ageShort)}</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-2.5 py-1.5 font-medium">
+                    注意：${escapeHtml(p.drowsyShort)}
+                  </p>
+                  <button type="button" data-go-tab="${idx + 2}"
+                    class="w-full py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">
+                    查看完整操作指引與話術 →
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProductPage(product) {
+      const b = product.back;
+      return `
+        <article class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5">
+          <!-- Top Hero: Product Image + Key Fact Badges (Single-page, zero clipping!) -->
+          <div class="grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-4 sm:gap-6 items-center pb-5 border-b border-slate-100">
+            <div data-zoom-card="${escapeHtml(product.id)}" role="button" tabindex="0" aria-label="放大檢視 ${escapeHtml(product.productName)} 圖片"
+              class="relative h-48 sm:h-52 rounded-2xl border border-slate-200 bg-white overflow-hidden flex items-center justify-center cursor-zoom-in group shadow-xs hover:border-teal-400 transition p-3">
+              <img src="${escapeHtml(product.imagePath)}" alt="${escapeHtml(product.productName)}"
+                class="max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
+              <div class="img-fallback hidden w-full h-full flex-col items-center justify-center text-center p-4 bg-slate-50">
+                <p class="text-xs font-bold text-slate-700">圖片尚未載入</p>
+                <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(product.imageDisplayPath)}</p>
+              </div>
+              <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-900/70 text-white pointer-events-none">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-10v6m-3-3h6" />
                 </svg>
                 <span>放大</span>
               </span>
             </div>
-          </div>
 
-          <div class="space-y-3">
-            <div>
-              <p class="text-xs font-semibold text-teal-700 tracking-wider">產品名稱</p>
-              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5 leading-snug">${escapeHtml(card.productName)}</h2>
-            </div>
-            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
+            <div class="space-y-3">
               <div>
-                <p class="text-[11px] font-semibold text-slate-500">主成分與含量</p>
-                <p class="text-sm sm:text-base font-bold text-teal-800">${escapeHtml(card.activeIngredient)}</p>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${escapeHtml(product.dosageForm)}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">僅適用動暈症／暈車暈船</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">${escapeHtml(product.productName)}</h2>
+                <p class="text-sm sm:text-base font-bold text-teal-700 mt-0.5">${escapeHtml(product.activeIngredient)}</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${escapeHtml(product.spec)}</p>
               </div>
-              <div class="border-t border-slate-200 pt-2">
-                <p class="text-[11px] font-semibold text-slate-500">劑型與規格</p>
-                <p class="text-sm text-slate-700">${escapeHtml(card.spec)}</p>
+
+              <!-- Quick Scan Key Chips -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 px-3 py-2">
+                  <p class="text-[11px] font-medium text-teal-700">出發前時機</p>
+                  <p class="text-sm font-bold text-teal-950">${escapeHtml(product.timingShort)}</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+                  <p class="text-[11px] font-medium text-slate-500">適用對象</p>
+                  <p class="text-sm font-bold text-slate-900">${escapeHtml(product.ageShort)}</p>
+                </div>
+                <div class="rounded-xl bg-amber-50/80 border border-amber-200 px-3 py-2">
+                  <p class="text-[11px] font-medium text-amber-800">核心警語</p>
+                  <p class="text-sm font-bold text-amber-950">${escapeHtml(product.drowsyShort)}</p>
+                </div>
               </div>
             </div>
-            <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-              <p class="text-xs font-semibold text-amber-900 leading-relaxed">${escapeHtml(card.frontNotice)}</p>
+          </div>
+
+          <!-- 4 Operational Sections (Directly readable, selectable, copyable) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- 1. Can Sell -->
+            <div class="rounded-xl p-4 border border-emerald-200 bg-emerald-50/60 space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-emerald-900">${escapeHtml(b.canSell.title)}</h3>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5 leading-relaxed">
+                ${b.canSell.points.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- 2. How To Use -->
+            <div class="rounded-xl p-4 border border-teal-200 bg-teal-50/50 space-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-teal-900">${escapeHtml(b.howToUse.title)}</h3>
+              <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5 leading-relaxed">
+                ${b.howToUse.points.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- 3. Cannot Sell / Refer -->
+            <div class="md:col-span-2 rounded-xl p-4 border border-rose-200 bg-rose-50/70 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-rose-900">${escapeHtml(b.cannotSell.title)}</h3>
+                <button type="button" data-go-tab="5"
+                  class="text-xs font-semibold text-rose-700 bg-white border border-rose-200 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
+                  查看完整紅旗轉介清單 →
+                </button>
+              </div>
+              <ul class="text-sm text-slate-800 space-y-1.5 list-disc pl-5 leading-relaxed">
+                ${b.cannotSell.points.map(p => `<li>${p}</li>`).join("")}
+              </ul>
             </div>
           </div>
-        </div>
 
-        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>點擊產品圖片可放大檢視</span>
-          <span class="font-semibold text-teal-700">點擊翻面看 4 大操作區塊 →</span>
-        </div>
+          <!-- 4. Counseling Script with One-Click Copy -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-teal-800 text-white space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-bold text-teal-100">4. 櫃檯一句話衛教提醒（粵語口語）</p>
+              <button type="button" data-copy-script="${escapeHtml(b.counseling)}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0">
+                <span>複製話術</span>
+              </button>
+            </div>
+            <p class="text-sm sm:text-[15px] leading-relaxed font-medium text-white/95">${escapeHtml(b.counseling)}</p>
+          </div>
+        </article>
       `;
+    }
 
-      const b = card.back;
-      back.innerHTML = `
-        <div class="flex items-center justify-between gap-2 pb-2 border-b border-teal-100">
-          <div class="min-w-0">
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 truncate">${escapeHtml(card.productName)}</h2>
-            <p class="text-xs text-teal-700 font-medium">${escapeHtml(card.activeIngredient)}</p>
-          </div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 bg-teal-50 text-teal-700">背面操作卡</span>
-        </div>
+    function renderRedFlagCardList(isModal = false) {
+      return RED_FLAGS.map(rf => {
+        const isEmergency = rf.tier === "emergency";
+        const cardBorder = isEmergency ? "border-rose-300 bg-rose-50/80" : "border-amber-300/90 bg-amber-50/60";
+        const titleColor = isEmergency ? "text-rose-900" : "text-amber-950";
+        const badgeCls = isEmergency
+          ? "bg-rose-600 text-white"
+          : "bg-amber-200/90 text-amber-950";
+        const noteColor = isEmergency ? "text-rose-800 border-rose-200/80" : "text-amber-900 border-amber-200/80";
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
-          <div class="rounded-xl p-3 border bg-emerald-50/70 border-emerald-200">
-            <h3 class="text-xs sm:text-sm font-bold text-emerald-900 mb-1.5">${escapeHtml(b.canSell.title)}</h3>
-            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
-              ${b.canSell.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+        return `
+          <div class="rounded-xl border ${cardBorder} p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold ${titleColor}">${escapeHtml(rf.category)}</h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${badgeCls}">${escapeHtml(rf.severity)}</span>
+            </div>
+            <ul class="text-sm text-slate-800 list-disc pl-5 space-y-1 leading-relaxed">
+              ${rf.items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
             </ul>
+            <p class="text-xs sm:text-sm font-medium pt-2 border-t ${noteColor}">提醒：${escapeHtml(rf.note)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRedFlagPage() {
+      return `
+        <article class="bg-white border border-rose-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-rose-100">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 mb-1.5">緊急警訊・安全防線</span>
+              <h2 class="text-lg sm:text-2xl font-bold text-rose-800">紅旗轉介速查清單</h2>
+            </div>
+            <span class="text-xs font-bold text-white bg-rose-600 px-3 py-1 rounded-xl">停止售賣・立即轉介醫生／急診</span>
           </div>
 
-          <div class="rounded-xl p-3 border bg-cyan-50/70 border-cyan-200">
-            <h3 class="text-xs sm:text-sm font-bold text-cyan-900 mb-1.5">${escapeHtml(b.howToUse.title)}</h3>
-            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
-              ${b.howToUse.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
-            </ul>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${renderRedFlagCardList(false)}
           </div>
 
-          <div class="md:col-span-2 rounded-xl p-3 border bg-rose-50/80 border-rose-200">
-            <h3 class="text-xs sm:text-sm font-bold text-rose-900 mb-1.5">${escapeHtml(b.cannotSell.title)}</h3>
-            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
-              ${b.cannotSell.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
-            </ul>
+          <div class="rounded-xl p-4 bg-slate-900 text-white space-y-1.5">
+            <p class="text-sm font-bold text-rose-300">等候就醫前，建議提醒顧客記下 3 件事（方便醫生判斷）：</p>
+            <ol class="text-sm text-slate-200 list-decimal pl-5 space-y-1 leading-relaxed">
+              <li>嘔吐開始時間、大概次數與嘔吐物顏色（如是否帶血或黃綠色）。</li>
+              <li>最後一次排尿的時間與尿量／顏色（嬰幼兒看濕尿片次數）。</li>
+              <li>最近 24 小時吃過的可疑食物、以及目前正在服用的所有藥物。</li>
+            </ol>
           </div>
-        </div>
-
-        <div class="rounded-xl px-3.5 py-2.5 bg-teal-700 text-white">
-          <p class="text-[11px] font-semibold text-teal-100 mb-0.5">4. 櫃檯一句話衛教提醒</p>
-          <p class="text-xs sm:text-sm leading-relaxed font-medium">${escapeHtml(b.counseling)}</p>
-        </div>
+        </article>
       `;
+    }
 
-      // Handle image load error gracefully (clean placeholder, no broken icon)
-      const imgEl = front.querySelector("img");
-      const fallbackEl = front.querySelector(".img-fallback");
-      if (imgEl && fallbackEl) {
-        imgEl.addEventListener("error", () => {
-          imgEl.classList.add("hidden");
-          fallbackEl.classList.remove("hidden");
-          fallbackEl.classList.add("flex");
-        });
-      }
+    function bindStageInteractions(stage) {
+      // Jump to tab buttons
+      stage.querySelectorAll("[data-go-tab]").forEach(btn => {
+        btn.addEventListener("click", () => goToTab(Number(btn.getAttribute("data-go-tab"))));
+      });
 
-      // Prevent flip and open lightbox when clicking image box
-      front.querySelectorAll("[data-zoom-card]").forEach(el => {
-        el.addEventListener("click", ev => {
-          ev.stopPropagation();
-          openLightbox(el.getAttribute("data-zoom-card"));
-        });
+      // Image zoom lightbox
+      stage.querySelectorAll("[data-zoom-card]").forEach(el => {
+        el.addEventListener("click", () => openLightbox(el.getAttribute("data-zoom-card")));
         el.addEventListener("keydown", ev => {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
-            ev.stopPropagation();
             openLightbox(el.getAttribute("data-zoom-card"));
+          }
+        });
+      });
+
+      // Image fallback handling
+      stage.querySelectorAll("img").forEach(img => {
+        const fallback = img.parentElement && img.parentElement.querySelector(".img-fallback");
+        if (fallback) {
+          img.addEventListener("error", () => {
+            img.classList.add("hidden");
+            fallback.classList.remove("hidden");
+            fallback.classList.add("flex");
+          });
+        }
+      });
+
+      // Copy counseling script button
+      stage.querySelectorAll("[data-copy-script]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy-script") || "";
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const labelSpan = btn.querySelector("span");
+          if (labelSpan) {
+            labelSpan.textContent = "已複製 ✓";
+            setTimeout(() => { labelSpan.textContent = "複製話術"; }, 1800);
           }
         });
       });
     }
 
-    function renderActiveCard() {
-      const card = CARDS[state.currentIndex];
-      const staticWrap = document.getElementById("staticCardWrap");
-      const flipWrap = document.getElementById("flipCardWrap");
+    function renderActiveStage() {
+      const tab = TABS[state.currentIndex];
+      const stage = document.getElementById("mainStage");
 
-      if (card.type === "education") {
-        flipWrap.classList.add("hidden");
-        staticWrap.classList.remove("hidden");
-        staticWrap.innerHTML = renderEducationStatic();
-      } else if (card.type === "redflag") {
-        flipWrap.classList.add("hidden");
-        staticWrap.classList.remove("hidden");
-        staticWrap.innerHTML = renderRedFlagStatic();
-      } else {
-        staticWrap.classList.add("hidden");
-        flipWrap.classList.remove("hidden");
-        renderProductCard(card);
+      if (tab.type === "education") {
+        stage.innerHTML = renderEducationPage();
+      } else if (tab.type === "compare") {
+        stage.innerHTML = renderComparePage();
+      } else if (tab.type === "redflag") {
+        stage.innerHTML = renderRedFlagPage();
+      } else if (tab.type === "product") {
+        const product = PRODUCTS.find(p => p.id === tab.productId);
+        stage.innerHTML = product ? renderProductPage(product) : "";
       }
+
+      bindStageInteractions(stage);
     }
 
     function renderAll() {
       renderTabs();
       renderCounterAndControls();
-      renderActiveCard();
+      renderActiveStage();
     }
 
-    function goToCard(idx) {
-      if (idx < 0 || idx >= CARDS.length) return;
+    function goToTab(idx) {
+      if (idx < 0 || idx >= TABS.length) return;
       state.currentIndex = idx;
-      state.isFlipped = false;
       renderAll();
-    }
-
-    function toggleFlip() {
-      const card = CARDS[state.currentIndex];
-      if (card.type !== "product") return;
-      state.isFlipped = !state.isFlipped;
-      document.getElementById("flashcardInner").classList.toggle("is-flipped", state.isFlipped);
-      document.getElementById("flipBtn").textContent = state.isFlipped ? "↻ 翻回正面" : "↻ 點擊翻面";
-    }
-
-    // Red Flag Modal
-    function openRedFlagModal() {
-      const body = document.getElementById("redFlagModalBody");
-      body.innerHTML = RED_FLAGS.map(rf => `
-        <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <h3 class="text-sm font-bold text-rose-900">${escapeHtml(rf.category)}</h3>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">${escapeHtml(rf.severity)}</span>
-          </div>
-          <ul class="text-xs sm:text-sm text-slate-800 list-disc pl-4 space-y-1">
-            ${rf.items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
-          </ul>
-          <p class="text-xs text-rose-800 mt-2 font-medium">提醒：${escapeHtml(rf.note)}</p>
-        </div>
-      `).join("");
-      const m = document.getElementById("redFlagModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeRedFlagModal() {
-      const m = document.getElementById("redFlagModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Lightbox Modal
-    function openLightbox(cardId) {
-      const card = CARDS.find(c => c.id === cardId);
-      if (!card) return;
-      document.getElementById("lightboxTitle").textContent = card.productName;
-      document.getElementById("lightboxSubtitle").textContent = card.activeIngredient;
+    function openLightbox(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      document.getElementById("lightboxTitle").textContent = product.productName;
+      document.getElementById("lightboxSubtitle").textContent = product.activeIngredient;
 
       const img = document.getElementById("lightboxImg");
       const fallback = document.getElementById("lightboxFallback");
@@ -754,65 +1012,45 @@
       img.classList.remove("hidden");
       fallback.classList.add("hidden");
       fallback.classList.remove("flex");
-      fallbackText.textContent = `請確認 ${card.imageDisplayPath} 已上傳至對應的 images 資料夾。`;
+      fallbackText.textContent = `請確認 ${product.imageDisplayPath} 已上傳至對應的 images 資料夾。`;
 
       img.onerror = () => {
         img.classList.add("hidden");
         fallback.classList.remove("hidden");
         fallback.classList.add("flex");
       };
-      img.alt = card.productName;
-      img.src = card.imagePath;
+      img.alt = product.productName;
+      img.src = product.imagePath;
 
       const m = document.getElementById("lightboxModal");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      document.body.style.overflow = "hidden";
     }
 
     function closeLightbox() {
       const m = document.getElementById("lightboxModal");
       m.classList.add("hidden");
       m.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     function bindEvents() {
-      document.getElementById("flashcardInner").addEventListener("click", toggleFlip);
-      document.getElementById("flashcardInner").addEventListener("keydown", e => {
-        if (e.key === " " || e.key === "Enter") {
-          e.preventDefault();
-          toggleFlip();
-        }
-      });
-
-      document.getElementById("flipBtn").addEventListener("click", toggleFlip);
-      document.getElementById("prevBtn").addEventListener("click", () => goToCard(state.currentIndex - 1));
-      document.getElementById("nextBtn").addEventListener("click", () => goToCard(state.currentIndex + 1));
+      document.getElementById("prevBtn").addEventListener("click", () => goToTab(state.currentIndex - 1));
+      document.getElementById("nextBtn").addEventListener("click", () => goToTab(state.currentIndex + 1));
 
       document.addEventListener("keydown", e => {
         const tag = (document.activeElement && document.activeElement.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA") return;
-        const anyModalOpen = !document.getElementById("redFlagModal").classList.contains("hidden")
-          || !document.getElementById("lightboxModal").classList.contains("hidden");
-        if (anyModalOpen) {
+        const lightboxOpen = !document.getElementById("lightboxModal").classList.contains("hidden");
+        if (lightboxOpen) {
           if (e.key === "Escape") {
-            closeRedFlagModal();
             closeLightbox();
           }
           return;
         }
-        if (e.key === "ArrowLeft") goToCard(state.currentIndex - 1);
-        if (e.key === "ArrowRight") goToCard(state.currentIndex + 1);
-        if (e.key === " " && CARDS[state.currentIndex].type === "product") {
-          e.preventDefault();
-          toggleFlip();
-        }
-      });
-
-      document.getElementById("openRedFlagBtn").addEventListener("click", openRedFlagModal);
-      document.getElementById("closeRedFlagBtn").addEventListener("click", closeRedFlagModal);
-      document.getElementById("closeRedFlagFooterBtn").addEventListener("click", closeRedFlagModal);
-      document.getElementById("redFlagModal").addEventListener("click", e => {
-        if (e.target.id === "redFlagModal") closeRedFlagModal();
+        if (e.key === "ArrowLeft") goToTab(state.currentIndex - 1);
+        if (e.key === "ArrowRight") goToTab(state.currentIndex + 1);
       });
 
       document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
